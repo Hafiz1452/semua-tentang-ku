@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Semua tentang ku</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #101010;
+    color: #eeeeee;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255,255,255,0.055),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(255,255,255,0.035),
+            transparent 35%
+        ),
+        #101010;
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    opacity: 0.07;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.45'/%3E%3C/svg%3E");
+
+    pointer-events: none;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 80px 0 60px;
+}
+
+/* =========================
+   TOP
+========================= */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 90px;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: rgba(255,255,255,0.45);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d7d7d7;
+
+    box-shadow: 0 0 12px rgba(255,255,255,.7);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    max-width: 850px;
+    margin-bottom: 110px;
+}
+
+.small-title {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(55px, 9vw, 110px);
+    font-weight: 400;
+    line-height: .95;
+
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    display: block;
+
+    font-style: italic;
+
+    color: rgba(255,255,255,0.48);
+}
+
+.description {
+    margin-top: 35px;
+
+    max-width: 500px;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: rgba(255,255,255,0.52);
+}
+
+/* =========================
+   MENU
+========================= */
+
+.menu-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: rgba(255,255,255,0.35);
+}
+
+.menu-title::after {
+    content: "";
+
+    width: 80px;
+    height: 1px;
+
+    background: rgba(255,255,255,0.15);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 14px;
+}
+
+.card {
+    position: relative;
+
+    min-height: 250px;
+
+    padding: 30px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.045),
+            rgba(255,255,255,0.012)
+        );
+
+    text-decoration: none;
+    color: white;
+
+    overflow: hidden;
+
+    transition:
+        transform .5s cubic-bezier(.2,.8,.2,1),
+        border-color .4s,
+        background .4s;
+}
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.05);
+
+    filter: blur(50px);
+
+    right: -120px;
+    bottom: -150px;
+
+    transition: .6s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(255,255,255,0.28);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.075),
+            rgba(255,255,255,0.02)
+        );
+}
+
+.card:hover::before {
+    transform: scale(1.5);
+}
+
+.card-number {
+    position: absolute;
+
+    top: 25px;
+    right: 28px;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: rgba(255,255,255,0.25);
+}
+
+.card-icon {
+    font-size: 25px;
+
+    margin-bottom: 65px;
+
+    opacity: .7;
+}
+
+.card h2 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+    font-weight: 400;
+
+    margin-bottom: 10px;
+}
+
+.card p {
+    max-width: 300px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: rgba(255,255,255,0.42);
+}
+
+.arrow {
+    position: absolute;
+
+    right: 28px;
+    bottom: 25px;
+
+    font-size: 18px;
+
+    color: rgba(255,255,255,0.4);
+
+    transition: .4s;
+}
+
+.card:hover .arrow {
+    transform: translate(5px, -5px);
+
+    color: white;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 120px;
+
+    display: flex;
+    justify-content: space-between;
+
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+
+    color: rgba(255,255,255,0.25);
+}
+
+.footer-right {
+    font-style: italic;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 14px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        padding-top: 45px;
+    }
+
+    .top {
+        margin-bottom: 65px;
+    }
+
+    .hero {
+        margin-bottom: 75px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 220px;
+    }
+
+    .card-icon {
+        margin-bottom: 50px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <!-- TOP -->
+
+    <div class="top">
+
+        <div>
+            2026 / personal space
+        </div>
+
+        <div class="status">
+            <span class="dot"></span>
+            still becoming
+        </div>
+
+    </div>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="small-title">
+            welcome to my little world
+        </div>
+
+        <h1>
+            Semua
+            <span>tentang ku.</span>
+        </h1>
+
+        <p class="description">
+            A small place where I keep the things
+            that make me who I am — memories,
+            thoughts, creations, and little pieces
+            of my story.
+        </p>
+
+    </section>
+
+
+    <!-- MENU -->
+
+    <div class="menu-title">
+        explore
+    </div>
+
+
+    <section class="cards">
+
+        <!-- ABOUT ME -->
+
+        <a href="./about/index.html" class="card">
+
+            <div class="card-number">
+                01
+            </div>
+
+            <div class="card-icon">
+                ◌
+            </div>
+
+            <h2>
+                About Me
+            </h2>
+
+            <p>
+                A little introduction about who I am,
+                what I like, and the things I'm becoming.
+            </p>
+
+            <div class="arrow">
+                ↗
+            </div>
+
+        </a>
+
+
+        <!-- MEMORIES -->
+
+        <a href="./memories/index.html" class="card">
+
+            <div class="card-number">
+                02
+            </div>
+
+            <div class="card-icon">
+                ▧
+            </div>
+
+            <h2>
+                My Memories
+            </h2>
+
+            <p>
+                A digital scrapbook filled with moments
+                I don't want to forget.
+            </p>
+
+            <div class="arrow">
+                ↗
+            </div>
+
+        </a>
+
+
+        <!-- LOVE LETTER -->
+
+        <a href="./love-letter/index.html" class="card">
+
+            <div class="card-number">
+                03
+            </div>
+
+            <div class="card-icon">
+                ♡
+            </div>
+
+            <h2>
+                Love Letter
+            </h2>
+
+            <p>
+                A little piece of something
+                that was once difficult to say.
+            </p>
+
+            <div class="arrow">
+                ↗
+            </div>
+
+        </a>
+
+
+        <!-- SHOULD I -->
+
+        <a href="./should-i/index.html" class="card">
+
+            <div class="card-number">
+                04
+            </div>
+
+            <div class="card-icon">
+                ?
+            </div>
+
+            <h2>
+                Should I?
+            </h2>
+
+            <p>
+                Maybe some questions don't need
+                an immediate answer.
+            </p>
+
+            <div class="arrow">
+                ↗
+            </div>
+
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div>
+            © 2026 — just a little part of me
+        </div>
+
+        <div class="footer-right">
+            still figuring things out.
+        </div>
+
+    </footer>
+
+</div>
+
+
+<script>
+
+/* subtle card movement */
+
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+    card.addEventListener("mousemove", e => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateX = (y / rect.height - .5) * -3;
+        const rotateY = (x / rect.width - .5) * 3;
+
+        card.style.transform =
+            `translateY(-7px) perspective(800px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform = "";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

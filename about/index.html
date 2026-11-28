@@ -1,0 +1,877 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>about you.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #05070d;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    position: relative;
+    --px: 0px;
+    --py: 0px;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 50% 45%,
+        #172235 0%,
+        #0b101c 42%,
+        #03050a 100%);
+    animation: backgroundBreath 12s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundBreath {
+    from { filter: brightness(.75); }
+    to { filter: brightness(1.2); }
+}
+
+/* CITY GLOW */
+
+.city-glow {
+    position: fixed;
+    inset: -10%;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 75%, rgba(17,104,150,.17), transparent 35%),
+        radial-gradient(ellipse at 80% 35%, rgba(99,76,150,.15), transparent 38%),
+        radial-gradient(ellipse at 50% 100%, rgba(190,119,75,.12), transparent 35%);
+    filter: blur(35px);
+    transform: translate3d(
+        calc(var(--px) * -.25),
+        calc(var(--py) * -.25),
+        0
+    );
+    transition: transform .5s ease-out;
+}
+
+/* HAZE */
+
+.haze {
+    position: fixed;
+    inset: -20%;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 25% 35%, rgba(115,166,210,.12), transparent 35%),
+        radial-gradient(ellipse at 75% 70%, rgba(175,130,175,.10), transparent 40%);
+    filter: blur(55px);
+    animation: hazeMove 18s ease-in-out infinite alternate;
+}
+
+@keyframes hazeMove {
+    from { transform: translate(-3%, 2%) scale(1); }
+    to { transform: translate(4%, -3%) scale(1.15); }
+}
+
+/* BOKEH LIGHTS */
+
+#bokeh {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translate3d(
+        calc(var(--px) * -.55),
+        calc(var(--py) * -.55),
+        0
+    );
+    transition: transform .6s ease-out;
+}
+
+.bokeh {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    filter: blur(var(--blur));
+    mix-blend-mode: screen;
+    animation: bokehFloat var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes bokehFloat {
+    0% {
+        transform: translate3d(0, 35px, 0) scale(.75);
+        opacity: 0;
+    }
+    20% {
+        opacity: var(--opacity);
+    }
+    50% {
+        transform: translate3d(var(--move), -35px, 0) scale(1.2);
+        opacity: var(--opacity);
+    }
+    80% {
+        opacity: calc(var(--opacity) * .7);
+    }
+    100% {
+        transform: translate3d(calc(var(--move) * -.6), -100px, 0) scale(.8);
+        opacity: 0;
+    }
+}
+
+/* FLOATING PARTICLES */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    transform: translate3d(
+        calc(var(--px) * -.8),
+        calc(var(--py) * -.8),
+        0
+    );
+    transition: transform .4s ease-out;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(225,239,255,.85);
+    box-shadow: 0 0 7px rgba(180,215,255,.8);
+    animation: particleDrift var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes particleDrift {
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+    20% { opacity: var(--opacity); }
+    80% { opacity: var(--opacity); }
+    100% {
+        transform: translate3d(var(--dx), var(--dy), 0);
+        opacity: 0;
+    }
+}
+
+/* RAIN */
+
+#rain {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: .22;
+    transform: translate3d(calc(var(--px) * -.2), 0, 0);
+}
+
+.drop {
+    position: absolute;
+    top: -100px;
+    width: 1px;
+    height: var(--length);
+    background: linear-gradient(
+        transparent,
+        rgba(190,215,255,.6),
+        transparent
+    );
+    animation: rainFall var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes rainFall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(115vh); }
+}
+
+/* LIGHT RAYS */
+
+.light-ray {
+    position: fixed;
+    z-index: 6;
+    top: -20%;
+    left: 30%;
+    width: 30vw;
+    height: 140vh;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(175,205,255,.035),
+        transparent
+    );
+    filter: blur(35px);
+    transform: rotate(25deg);
+    animation: rayMove 18s ease-in-out infinite alternate;
+}
+
+@keyframes rayMove {
+    from { margin-left: -12vw; opacity: .3; }
+    to { margin-left: 15vw; opacity: .8; }
+}
+
+/* VIGNETTE */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 20%,
+        rgba(0,0,0,.22) 65%,
+        rgba(0,0,0,.75) 100%
+    );
+}
+
+/* MAIN CONTENT */
+
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+/* OPENING */
+
+.opening {
+    position: absolute;
+    width: min(850px, 90%);
+    opacity: 1;
+    filter: blur(0);
+    transition: opacity 1.5s ease, filter 1.5s ease;
+}
+
+.opening.opening-hidden {
+    opacity: 0;
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+.opening-line {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    filter: blur(12px);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(27px, 4vw, 46px);
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.93);
+    text-shadow: 0 0 25px rgba(175,210,255,.25);
+    transition:
+        opacity 2s ease,
+        filter 2s ease,
+        transform 2s ease;
+}
+
+.opening-line.show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(-50%, -50%);
+}
+
+.opening-line.hide {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translate(-50%, -45%);
+}
+
+/* SONG */
+
+.song {
+    position: absolute;
+    width: min(900px, 90%);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+.song.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lyric {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4.2vw, 46px);
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.95);
+    text-shadow:
+        0 0 12px rgba(255,255,255,.18),
+        0 0 35px rgba(150,190,255,.22);
+    animation: lyricAppear 2.5s ease forwards;
+}
+
+@keyframes lyricAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ENDING */
+
+.ending {
+    position: absolute;
+    width: 90%;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(10px);
+    transition: opacity 4s ease, filter 4s ease, transform 4s ease;
+}
+
+.ending.show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+.ending-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,.93);
+    text-shadow: 0 0 35px rgba(180,190,255,.25);
+}
+
+/* PLAY BUTTON */
+
+.play-button {
+    position: fixed;
+    z-index: 25;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 62px;
+    height: 62px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    color: white;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(12px);
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: .4s;
+    box-shadow: 0 0 25px rgba(150,190,255,.12);
+}
+
+.play-button.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.play-button:hover {
+    background: rgba(255,255,255,.18);
+    box-shadow: 0 0 35px rgba(150,190,255,.3);
+}
+
+/* FADE SCREEN */
+
+.fade-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: #03050a;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 3s ease;
+}
+
+.fade-screen.show {
+    opacity: 1;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .opening-line,
+    .lyric {
+        letter-spacing: 1px;
+    }
+
+    .light-ray {
+        width: 60vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="city-glow"></div>
+<div class="haze"></div>
+
+<div id="bokeh"></div>
+<div id="particles"></div>
+<div id="rain"></div>
+
+<div class="light-ray"></div>
+<div class="overlay"></div>
+
+<div class="container">
+
+    <div class="opening" id="opening">
+        <div class="opening-line" id="line1">
+            Funny, isn't it?
+        </div>
+
+        <div class="opening-line" id="line2">
+            I spent so much time wondering how to tell you how I feel.
+        </div>
+
+        <div class="opening-line" id="line3">
+            While you were already looking somewhere else.
+        </div>
+    </div>
+
+    <div class="song" id="song">
+        <div class="lyric" id="lyric"></div>
+    </div>
+
+    <div class="ending" id="ending">
+        <div class="ending-text">
+            maybe in another life.
+        </div>
+    </div>
+
+</div>
+
+<div class="fade-screen" id="fadeScreen"></div>
+
+<button class="play-button" id="playButton" aria-label="Play music">
+    ▶
+</button>
+
+<audio id="music" preload="auto">
+    <source src="about-you.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* =================================
+   ELEMENTS AND VARIABLES
+================================= */
+
+const music = document.getElementById("music");
+
+const opening = document.getElementById("opening");
+const line1 = document.getElementById("line1");
+const line2 = document.getElementById("line2");
+const line3 = document.getElementById("line3");
+
+const song = document.getElementById("song");
+const lyric = document.getElementById("lyric");
+const ending = document.getElementById("ending");
+const fadeScreen = document.getElementById("fadeScreen");
+const playButton = document.getElementById("playButton");
+
+let currentIndex = -1;
+let started = false;
+let finished = false;
+let openingFinished = false;
+
+
+/* =================================
+   BOKEH LIGHT GENERATOR
+================================= */
+
+const bokehContainer = document.getElementById("bokeh");
+
+const bokehColors = [
+    "rgba(70,190,255,.65)",
+    "rgba(90,235,235,.55)",
+    "rgba(255,205,130,.65)",
+    "rgba(255,160,130,.48)",
+    "rgba(190,175,255,.55)",
+    "rgba(255,255,255,.5)"
+];
+
+for (let i = 0; i < 42; i++) {
+    const light = document.createElement("div");
+    light.className = "bokeh";
+
+    const size = Math.random() * 65 + 12;
+
+    light.style.width = size + "px";
+    light.style.height = size + "px";
+    light.style.left = Math.random() * 100 + "%";
+    light.style.top = Math.random() * 100 + "%";
+
+    light.style.background = `radial-gradient(
+        circle,
+        ${bokehColors[Math.floor(Math.random() * bokehColors.length)]},
+        transparent 72%
+    )`;
+
+    light.style.setProperty(
+        "--move",
+        (Math.random() * 150 - 75) + "px"
+    );
+
+    light.style.setProperty(
+        "--blur",
+        (Math.random() * 7 + 3) + "px"
+    );
+
+    light.style.setProperty(
+        "--opacity",
+        (Math.random() * .35 + .18)
+    );
+
+    light.style.setProperty(
+        "--duration",
+        (Math.random() * 18 + 14) + "s"
+    );
+
+    light.style.setProperty(
+        "--delay",
+        (-Math.random() * 25) + "s"
+    );
+
+    bokehContainer.appendChild(light);
+}
+
+
+/* =================================
+   FLOATING PARTICLES
+================================= */
+
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 90; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+
+    const size = Math.random() * 2.5 + 1;
+
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+
+    particle.style.setProperty(
+        "--dx",
+        (Math.random() * 180 - 90) + "px"
+    );
+
+    particle.style.setProperty(
+        "--dy",
+        (Math.random() * -500 - 150) + "px"
+    );
+
+    particle.style.setProperty(
+        "--duration",
+        (Math.random() * 18 + 12) + "s"
+    );
+
+    particle.style.setProperty(
+        "--delay",
+        (-Math.random() * 25) + "s"
+    );
+
+    particle.style.setProperty(
+        "--opacity",
+        (Math.random() * .55 + .2)
+    );
+
+    particleContainer.appendChild(particle);
+}
+
+
+/* =================================
+   RAIN GENERATOR
+================================= */
+
+const rainContainer = document.getElementById("rain");
+
+for (let i = 0; i < 75; i++) {
+    const drop = document.createElement("div");
+    drop.className = "drop";
+
+    drop.style.left = Math.random() * 100 + "%";
+
+    drop.style.setProperty(
+        "--length",
+        (Math.random() * 35 + 15) + "px"
+    );
+
+    drop.style.setProperty(
+        "--duration",
+        (Math.random() * 1.5 + 1) + "s"
+    );
+
+    drop.style.setProperty(
+        "--delay",
+        (-Math.random() * 4) + "s"
+    );
+
+    rainContainer.appendChild(drop);
+}
+
+
+/* =================================
+   MOUSE PARALLAX
+================================= */
+
+window.addEventListener("pointermove", (event) => {
+    const x = (event.clientX / window.innerWidth - .5) * 24;
+    const y = (event.clientY / window.innerHeight - .5) * 24;
+
+    document.body.style.setProperty("--px", x + "px");
+    document.body.style.setProperty("--py", y + "px");
+});
+
+
+/* =================================
+   OPENING TEXT
+================================= */
+
+function showLine(activeLine) {
+    [line1, line2, line3].forEach(line => {
+        line.classList.remove("show");
+        line.classList.add("hide");
+    });
+
+    activeLine.classList.remove("hide");
+    activeLine.classList.add("show");
+}
+
+
+/* =================================
+   START MUSIC + FADE IN
+================================= */
+
+async function startExperience() {
+    if (started || finished) return;
+
+    try {
+        music.currentTime = 0;
+        music.volume = 0;
+
+        await music.play();
+
+        started = true;
+        playButton.classList.remove("show");
+
+        // FADE IN: 0 TO 80% IN 2 SECONDS
+        const targetVolume = 0.8;
+        const fadeDuration = 2000;
+        const fadeStart = performance.now();
+
+        function fadeIn(now) {
+            if (finished) return;
+
+            const progress = Math.min(
+                (now - fadeStart) / fadeDuration,
+                1
+            );
+
+            music.volume = targetVolume * progress;
+
+            if (progress < 1) {
+                requestAnimationFrame(fadeIn);
+            }
+        }
+
+        requestAnimationFrame(fadeIn);
+
+    } catch (error) {
+        playButton.classList.add("show");
+    }
+}
+
+
+/* FALLBACK BUTTON */
+
+playButton.addEventListener("click", () => {
+    startExperience();
+});
+
+
+/* =================================
+   LYRICS TIMELINE
+   Replace the placeholder texts below
+   with your own lyric lines.
+================================= */
+
+const LYRICS = [
+    { time: 44, text: "[I Know a place]" },
+    { time: 54, text: "[It's somewhere I go when I need to remember your face]" },
+    { time: 64, text: "[We get married in our heads]" },
+    { time: 74, text: "[Something to do while we try to recall how we met]" },
+    { time: 85, text: "[Do you think I have forgotten?]" },
+    { time: 89, text: "[Do you think I have forgotten?]" },
+    { time: 94, text: "[Do you think I have forgotten?]" },
+    { time: 99, text: "[About You]" }
+];
+
+
+function showLyrics(text) {
+    lyric.style.animation = "none";
+
+    void lyric.offsetWidth;
+
+    lyric.textContent = text;
+
+    lyric.style.animation =
+        "lyricAppear 2.5s ease forwards";
+}
+
+
+/* =================================
+   ENDING + AUDIO FADE OUT
+================================= */
+
+function finishSong() {
+    if (finished) return;
+
+    finished = true;
+
+    const originalVolume = music.volume;
+    const fadeDuration = 1000;
+    const fadeStart = performance.now();
+
+    function fadeAudio(now) {
+        const progress = Math.min(
+            (now - fadeStart) / fadeDuration,
+            1
+        );
+
+        music.volume = originalVolume * (1 - progress);
+
+        if (progress < 1) {
+            requestAnimationFrame(fadeAudio);
+        } else {
+            music.pause();
+            music.volume = originalVolume;
+
+            song.classList.remove("show");
+            fadeScreen.classList.add("show");
+
+            setTimeout(() => {
+                song.style.display = "none";
+                ending.classList.add("show");
+                fadeScreen.classList.remove("show");
+            }, 3200);
+        }
+    }
+
+    requestAnimationFrame(fadeAudio);
+}
+
+
+/* =================================
+   AUDIO TIMELINE CONTROLLER
+================================= */
+
+music.addEventListener("timeupdate", () => {
+
+    const currentTime = music.currentTime;
+
+    // STOP AND FADE OUT AT 01:44
+    if (currentTime >= 104) {
+        finishSong();
+        return;
+    }
+
+    // OPENING TEXT AT 00:25
+    if (currentTime >= 25 && currentTime < 31) {
+        if (!line1.classList.contains("show")) {
+            showLine(line1);
+        }
+    }
+
+    // SECOND TEXT AT 00:31
+    if (currentTime >= 31 && currentTime < 37) {
+        if (!line2.classList.contains("show")) {
+            showLine(line2);
+        }
+    }
+
+    // THIRD TEXT AT 00:37
+    if (currentTime >= 37 && currentTime < 44) {
+        if (!line3.classList.contains("show")) {
+            showLine(line3);
+        }
+    }
+
+    // TRANSITION TO LYRICS AT 00:44
+    if (currentTime >= 44 && !openingFinished) {
+        openingFinished = true;
+
+        opening.classList.add("opening-hidden");
+        song.classList.add("show");
+    }
+
+    // SHOW LYRICS ACCORDING TO TIMELINE
+    for (let i = 0; i < LYRICS.length; i++) {
+        if (
+            currentTime >= LYRICS[i].time &&
+            currentIndex < i
+        ) {
+            currentIndex = i;
+            showLyrics(LYRICS[i].text);
+        }
+    }
+});
+
+
+/* IF AUDIO ENDS NATURALLY */
+
+music.addEventListener("ended", finishSong);
+
+
+/* =================================
+   START WHEN PAGE LOADS
+================================= */
+
+startExperience();
+
+</script>
+
+</body>
+</html>

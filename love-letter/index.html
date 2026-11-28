@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #111111;
+    --surface: #1c1c1c;
+    --paper: #252522;
+    --text: #eae7df;
+    --muted: #a5a096;
+    --accent: #b2a895;
+    --accent-dark: #817867;
+    --border: rgba(235,230,218,0.12);
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(190,180,160,0.07),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(255,255,255,0.035),
+            transparent 35%
+        ),
+        #111111;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.055;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* AMPLOP */
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 14px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    margin-bottom: 38px;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: linear-gradient(145deg, #422E38, #35252D);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 5px;
+    cursor: pointer;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.4),
+        0 0 35px rgba(190,180,160,0.045);
+
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 20px 45px rgba(0,0,0,0.5),
+        0 0 35px rgba(190,180,160,0.1);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #514d44;
+
+    z-index: 2;
+}
+
+.envelope::after {
+    content: "♡";
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 38px;
+    color: #e0d5c2;
+    z-index: 3;
+}
+
+.hint {
+    margin-top: 28px;
+    color: #89857d;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* HALAMAN SURAT */
+
+.letter-page {
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.letter {
+    background: #302629;
+    border: 1px solid rgba(220,180,185,0.18);
+
+    width: min(90%, 520px);
+    max-height: 80vh;
+    overflow-y: auto;
+
+    padding: 35px 28px;
+    border-radius: 8px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+
+    animation: appear 0.7s ease;
+
+    scrollbar-width: thin;
+    scrollbar-color: #9b747b #302629;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 400;
+    color: #e5bfc4;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    color: #ded1ce;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 18px;
+    text-align: left;
+    font-weight: 300;
+}
+
+.letter .signature {
+    color: #d9aeb5;
+}
+
+.letter .signature {
+    color: #d1c4ae;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    text-align: center;
+    margin-top: 28px;
+}
+
+.letter strong {
+    color: #e8dfd0;
+    font-weight: 500;
+}
+
+/* TOMBOL */
+
+.next-button {
+    background: #76535b;
+    color: #fff4f2;
+    border: 1px solid rgba(220,180,185,0.25);
+}
+
+.next-button:hover {
+    background: #936873;
+}
+
+.next-button:hover {
+    background: #625b4e;
+    border-color: rgba(220,210,190,0.5);
+    transform: translateY(-3px);
+}
+
+/* HALAMAN HATI */
+
+#lovePage {
+    gap: 15px;
+}
+
+#lovePage h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    color: #e5dfd3;
+    font-size: clamp(22px, 4vw, 34px);
+}
+
+.heart-container {
+    width: min(90vw, 620px);
+    height: min(70vh, 550px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#heart {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    animation: heartbeat 1.8s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.heart-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    fill: #d5aeb4;
+    font-size: 17px;
+}
+
+#lovePage p {
+    color: #969083;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ANIMASI */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.045);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+    .letter {
+        width: 95%;
+        padding: 28px 22px;
+    }
+
+    .letter p {
+        font-size: 13px;
+    }
+
+    .heart-text {
+        font-size: 15px;
+    }
+
+    .heart-container {
+        width: 95vw;
+        height: 55vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN 1: AMPLOP -->
+
+<section class="page" id="homePage">
+
+    <div class="intro">
+        <h1>Something for You</h1>
+        <p>A little letter, made with love.</p>
+    </div>
+
+    <div class="envelope" onclick="openLetter()"></div>
+
+    <p class="hint">
+        Click the envelope to open it
+    </p>
+
+</section>
+
+
+<!-- HALAMAN 2: SURAT PERTAMA -->
+
+<section class="page letter-page hidden" id="letterPage">
+
+    <div class="letter">
+
+        <h2>Perasaanku</h2>
+
+        <p>
+            Aku mau jujur tentang sesuatu yang sebenarnya
+            sudah lama aku rasakan. Akhir-akhir ini aku
+            merasa kehadiranku mungkin sudah tidak seperti
+            dulu. Dan aku jadi bertanya-tanya, apa kamu
+            masih menganggapku sebagai teman seperti
+            sebelumnya? Karena terasa berbeda aja kalau
+            dari aku.
+        </p>
+
+        <p>
+            Sebenarnya dulu, waktu kita masih sering
+            berkumpul dan semuanya masih terasa sederhana,
+            aku pernah berpikir, "Lucu juga kalau suatu hari
+            salah satu dari kita suka sama kamu." Aku nggak
+            pernah menyangka ternyata kita semua saling
+            bergantian. Aneh ya? Dan aku tahu
+            kamu juga bingung menghadapi perasaan yang
+            datang ini, yang seharusnya tidak begini.
+        </p>
+
+        <p>
+            Justru karena itu, dulu aku takut untuk
+            mengatakannya. Aku takut kalau aku suka,
+            semuanya berubah. Aku takut pertemanan kita
+            bertiga saat SMP memiliki ending berbeda. Walaupun,
+            aku merasa sekarang juga aku sudah tidak
+            dianggap teman oleh mereka. Ke mana kata-kata
+            yang dahulu mereka bilang bahwa kita akan
+            selalu bersama? Mereka menghilang?
+        </p>
+
+        <p>
+            Oh iya, ternyata kita bertemu lagi.
+            Aku nggak mau jika aku menyatakannya,
+            hubungan yang sudah kita bangun jadi rusak.
+        </p>
+
+        <p>
+            Tapi sekarang aku sadar, aku juga nggak bisa
+            terus pura-pura.
+        </p>
+
+        <p>
+            aku gatau gimana jelasinnya. Bukan karena suatu
+            alasan tertentu, tetapi memang aku suka kamu apa adanya.
+            Aku suka ketika kita bisa bercanda bersama, ketika aku
+            melihat kamu tertawa, cara kamu berbicara,
+            dan hal-hal kecil lainnya yang mungkin
+            sebenarnya sederhana.
+        </p>
+
+        <p>
+            Mungkin aku juga terlalu sering salah memahami
+            sikapmu. Bisa jadi semua itu hanya pikiranku sendiri.
+            Makanya aku ingin berhenti menebak-nebak.
+        </p>
+
+        <p>
+            Aku nggak tahu apakah kamu sebenarnya merasa
+            nggak nyaman ketika aku didekatmu, atau
+            mungkin kamu hanya bingung harus bersikap
+            bagaimana setelah mengetahui perlakuanku.
+            Kalau memang aku membuatmu risih, malu, atau
+            bingung, aku benar-benar minta maaf. Aku nggak
+            pernah bermaksud membuatmu di posisi seperti itu.
+        </p>
+
+        <p>
+            Tapi ada satu hal yang ingin aku sampaikan
+            dengan jujur: aku sebenarnya ingin serius.
+            Bukan sekadar suka sebentar lalu selesai.
+            Aku ingin mencoba memberikan yang terbaik
+            kalau memang kamu juga punya perasaan yang
+            sama.
+        </p>
+
+        <p>
+            Tapi aku juga nggak mau memaksa kamu.
+        </p>
+
+        <p>
+            So,
+            If you don't feel the same or can't do it,
+            please tell me. Aku menerima apa pun
+            jawabanmu. Aku cuma ingin mendengarnya
+            langsung dari kamu, supaya aku nggak terus
+            membuat kesimpulan sendiri.
+        </p>
+
+        <p>
+            Mungkin setelah aku mengatakan ini semuanya
+            akan terasa sedikit berbeda. Aku juga nggak
+            tahu akhirnya akan seperti apa.
+        </p>
+
+        <p>
+            Jadi aku cuma mau minta satu hal ke kamu:
+            jawab aku jujur.
+        </p>
+
+        <p>
+            Kalau ternyata selama ini aku salah paham
+            dan kamu memang tidak punya perasaan
+            yang sama, katakan saja. Setidaknya aku
+            tahu kapan harus berhenti berharap.
+        </p>
+
+        <p>
+            Tapi kalau ternyata ada sesuatu yang juga
+            kamu rasakan, aku ingin tahu. Aku akan
+            berusaha menjaganya dengan serius dan
+            memberikan yang terbaik.
+        </p>
+
+        <p>
+            Aku tahu ini mungkin sulit untuk dijawab.
+            Jadi nggak perlu terburu-buru.
+        </p>
+
+        <p class="signature">
+            To be continued... ??
+        </p>
+
+        <button class="next-button" onclick="showLetter2()">
+            Click to continue →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- HALAMAN 3: SURAT KEDUA -->
+
+<section class="page letter-page hidden" id="letterPage2">
+
+    <div class="letter">
+
+        <h2>One More Thing...</h2>
+
+        <p>Dear someone,</p>
+
+        <p>
+            Setelah semua yang aku ceritakan, ada satu hal
+            yang ingin aku sampaikan dengan jujur.
+        </p>
+
+        <p>
+            Aku sadar akhir-akhir ini mungkin hubungan
+            kita terasa berbeda. Kamu mulai menjauh. dan
+            Aku sering bertanya-tanya apakah kamu masih
+            menganggapku sebagai teman seperti dulu.
+        </p>
+
+        <p>
+            Sebenarnya aku sudah cukup lama menyimpan
+            perasaan ini. Aku takut mengatakannya karena
+            nggak mau merusak pertemanan kita.
+        </p>
+
+        <p>
+            Dan pada akhirnya, aku sadar kalau aku nggak
+            bisa terus berpura-pura biasa saja.
+        </p>
+
+        <p>
+            <strong>
+                Aku gatau gimana lagi.
+                Dan aku minta maaf, seharusnya aku
+                simpan saja perasaan ini.
+            </strong>
+        </p>
+
+        <p>
+            Aku nggak memaksamu untuk merasakan
+            hal yang sama. Kalau memang kamu tidak punya
+            perasaan yang sama, aku akan menerima
+            jawabanmu. Aku hanya ingin mendengarnya
+            langsung, bukan terus menebak-nebak sendiri.
+        </p>
+
+        <p>
+            Apa pun jawabanmu nanti, aku menghargai
+            nya. Aku hanya berharap kejujuranku ini tidak
+            membuat semuanya menjadi sangat buruk.
+        </p>
+
+        <p>
+            Nggak perlu terburu-buru untuk menjawab.
+            Aku cuma ingin kamu tahu apa yang sebenarnya
+            selama ini aku rasakan. cinta ini tidak perlu berbalas
+        </p>
+
+        <p class="signature">
+            Arigatou, sore to gomen ne.
+        </p>
+
+        <p class="signature">
+            Suki da. Tada suki nan ja nai.
+            Honki de suki nan da.
+        </p>
+
+        <button class="next-button" onclick="showHeart()">
+            Open my heart →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- HALAMAN 4: HATI -->
+
+<section class="page hidden" id="lovePage">
+
+    <h1>Every little word is for you</h1>
+
+    <div class="heart-container">
+
+        <svg id="heart"
+             viewBox="0 0 600 540"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <clipPath id="heartClip">
+                    <path d="
+                        M300 500
+                        C250 450 40 310 40 170
+                        C40 65 170 20 300 155
+                        C430 20 560 65 560 170
+                        C560 310 350 450 300 500
+                        Z
+                    "/>
+                </clipPath>
+            </defs>
+
+            <g clip-path="url(#heartClip)" id="heartWords"></g>
+
+        </svg>
+
+    </div>
+
+    <p>just for you.</p>
+
+</section>
+
+
+<!-- MUSIK -->
+
+<audio id="music" preload="auto" loop>
+    <source src="shape-of-my-heart.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// MENGAMBIL ELEMEN
+
+const homePage = document.getElementById("homePage");
+const letterPage = document.getElementById("letterPage");
+const letterPage2 = document.getElementById("letterPage2");
+const lovePage = document.getElementById("lovePage");
+const music = document.getElementById("music");
+
+
+// PENGATURAN MUSIK
+
+const MUSIC_START = 111;
+
+
+// HALAMAN 1 KE HALAMAN 2
+
+function openLetter() {
+    homePage.classList.add("hidden");
+    letterPage.classList.remove("hidden");
+}
+
+
+// HALAMAN 2 KE HALAMAN 3
+
+function showLetter2() {
+    letterPage.classList.add("hidden");
+    letterPage2.classList.remove("hidden");
+}
+
+
+// HALAMAN 3 KE HALAMAN 4 + MUSIK
+
+async function showHeart() {
+
+    letterPage2.classList.add("hidden");
+    lovePage.classList.remove("hidden");
+
+    createHeart();
+
+    try {
+
+        if (music.readyState < 1) {
+
+            await new Promise((resolve, reject) => {
+
+                music.addEventListener(
+                    "loadedmetadata",
+                    resolve,
+                    { once: true }
+                );
+
+                music.addEventListener(
+                    "error",
+                    reject,
+                    { once: true }
+                );
+
+                music.load();
+
+            });
+
+        }
+
+        if (music.duration <= MUSIC_START) {
+            throw new Error("Durasi lagu kurang dari 111 detik.");
+        }
+
+        music.currentTime = MUSIC_START;
+
+        await music.play();
+
+        console.log("Musik berhasil diputar dari detik ke-111.");
+
+    }
+
+    catch (error) {
+
+        console.error("Musik gagal diputar:", error);
+
+        alert("Musik belum bisa diputar. Periksa file MP3.");
+
+    }
+
+}
+
+
+// MEMBUAT TULISAN HATI
+
+function createHeart() {
+
+    const container = document.getElementById("heartWords");
+
+    if (container.children.length > 0) {
+        return;
+    }
+
+    const svgNS = "http://www.w3.org/2000/svg";
+
+    for (let y = 65; y <= 490; y += 27) {
+
+        const text = document.createElementNS(svgNS, "text");
+
+        text.setAttribute("x", "300");
+        text.setAttribute("y", y);
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("class", "heart-text");
+
+        text.textContent =
+            "Thank you for being part of my story " +
+            "I'm glad I got to know you ";
+
+        container.appendChild(text);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
